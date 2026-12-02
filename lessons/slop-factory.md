@@ -3,7 +3,7 @@
 ## Automated checks
 
 - `jactionlint` fails on `origin/main` for `comment-wake-label.yml` (concurrency-limits, dangerous-triggers); report `env-broken`, do not fix it in an unrelated ticket (#652, #847, #861, #867, #896, #941).
-- Treat `factory/tests/test_check_workflow.py` (6 tests, check-workflow time-out, or `spawn java ENOENT` with no Java) as failing on `origin/main`: report `env-broken` instead of fixing it in a ticket; `environments/setup.sh` now installs Node and Java, so check `java -version` first (#902, #951, #1363, #1365, #1380, #1387, #1391, #1399, #1395, #1396, #1424).
+- Treat `factory/tests/test_check_workflow.py` (6 tests, check-workflow time-out, or `spawn java ENOENT` with no Java) as failing on `origin/main`: report `env-broken` instead of fixing it in a ticket; `environments/setup.sh` now installs Node and Java, so check `java -version` first (#902, #951, #1363, #1365, #1380, #1387, #1391, #1399, #1395, #1396, #1424, #1634).
 - Downloads of GitHub releases and the TLC jar return HTTP 504 in CI and tests; wrap each in `scripts/retry-network.sh`, and report a 504-only red as `env-broken` (#1045, #892, run 42465461232).
 - Build the wheel in tests with `uv build`, not `pip --no-build-isolation`; CI has no pip or setuptools (#1091, PR 1093).
 - Run `factory/tests` one process per file; a single process fails 90+ tests through shared state (#766).
