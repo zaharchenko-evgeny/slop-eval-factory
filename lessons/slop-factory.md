@@ -17,6 +17,7 @@
 - Tests that read the global team break under one-process pytest; pin the slop team in `setUpModule` or `setUpClass` (`test_deploy.py` PlanTest, `test_reconcile.py` ReconcileMainBlockersTest) (#681, CI factory-checks).
 - `test_gate_space.py test_definition_validation_names_the_environment_vcs` fails without `jinja2` in the script deps, also on `origin/main`; report `env-broken` (#681).
 - `factory/check_refs.py` treats any backticked absolute path such as `/workspaces` in docs as a missing repo path; avoid backticks around such paths (#1237, `docs/environment.md`).
+- Run `factory/check_refs.py` with `.factory/` moved away; a local `.factory/begin.json` hides doc-ref failures that CI finds (#1648, `docs/environment.md:17`, `factory/check_refs.py:35`).
 - Full `factory/tests` takes over 10 minutes in one run; use `pytest -n 8` under a foreground limit, and never run `pkill -f pytest` (it kills your own shell) (#1394, #1399).
 - `doctor.skill_installed` reads `~/.agents/skills` for v2 teams, so tests pass locally and fail in CI unless they inject `has_skill` (#1394, `factory/tests/test_doctor.py test_missing_tool_reported_for_env`).
 - Race tests must block at the write (barrier before the POST), not at a read; the gate reads comments several times, so a read barrier never overlaps (#1373, `test_gate_github.py test_overlapping_runs_of_one_node_keep_the_first_comment_only`).
